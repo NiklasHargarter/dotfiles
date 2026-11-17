@@ -82,6 +82,18 @@ step "Sweeping stale links from past reworks"
         *dotfiles/*) rm "$f" && info "removed dead ~${f#"$HOME"}" ;;
     esac
 done
+# ~/.claude/skills used to link into the repo. Claude Code keeps syncing
+# claude.ai skills through it, so it never goes dead for the sweep above;
+# hand the directory back to Claude Code instead.
+if [[ -L ~/.claude/skills && "$(readlink ~/.claude/skills)" == "$DOTFILES/claude/skills" ]]; then
+    rm ~/.claude/skills
+    if [[ -d "$DOTFILES/claude/skills" ]]; then
+        mv "$DOTFILES/claude/skills" ~/.claude/skills
+    else
+        mkdir ~/.claude/skills
+    fi
+    info "moved ~/.claude/skills out of the repo"
+fi
 
 # ── 2. Symlink config into place ────────────────────────────────────────────────
 step "Linking dotfiles"
