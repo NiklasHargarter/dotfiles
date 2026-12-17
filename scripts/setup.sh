@@ -118,6 +118,7 @@ link claude/statusline-wrapper.sh ~/.claude/statusline-wrapper.sh
 link ghostty/config               ~/.config/ghostty/config
 link zellij/config.kdl            ~/.config/zellij/config.kdl
 link nvim                         ~/.config/nvim
+link bin/clip                     ~/.local/bin/clip
 # vpn/creds.template is a template, filled manually.
 
 # ── 3. Oh My Zsh + plugins ─────────────────────────────────────────────────────

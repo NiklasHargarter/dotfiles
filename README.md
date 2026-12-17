@@ -79,6 +79,7 @@ cd         zoxide jump (cdi = fzf pick)
 keys       every zsh binding, fuzzy-searchable
 focus      this week's FOCUS.md (focus -e to edit)
 tools      what the installed CLI tools do (TOOLS.md)
+clip       copy args or stdin to your local clipboard, also over SSH/zellij
 ```
 
 | Keys | Action |
@@ -162,6 +163,12 @@ shell-integration-features = cursor,title,ssh-env,ssh-terminfo
 
 `ssh-terminfo` installs Ghostty's terminfo on machines you control; `ssh-env`
 falls back to `xterm-256color` on machines you don't. Nothing to run per host.
+
+`clip` (`bin/clip`) copies to the clipboard of the machine you're sitting at,
+from any box you're SSH'd into, via OSC 52 — the escape sequence zellij uses when
+you select text. It also works from Claude Code's Bash tool, so Claude can hand
+you a command to paste instead of you selecting it out of the chat. One trailing
+newline is dropped, so a pasted command waits for Enter.
 
 ### Claude Code
 

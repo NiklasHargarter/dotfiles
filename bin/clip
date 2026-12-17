@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# clip — copy text to the clipboard of the terminal you are looking at, even
+# over SSH and inside zellij, via OSC 52 (the same escape sequence zellij and
+# nvim use). Locally on macOS it just calls pbcopy.
+#
+#   clip 'some command'      copy the arguments
+#   echo foo | clip          copy stdin
+#
+# A single trailing newline is dropped, so a pasted command waits for Enter
+# instead of running on paste.
+#
+# Works without a TTY of its own too (e.g. from Claude Code's Bash tool): it
+# then walks up the parent processes to the first one that has a terminal and
+# writes there.
+set -euo pipefail
+
+if [[ $# -gt 0 ]]; then text="$*"; else text="$(cat)"; fi
+text="${text%$'\n'}"
+
+if [[ "$(uname -s)" == Darwin && -z "${SSH_CONNECTION:-}" ]]; then
+    printf '%s' "$text" | pbcopy
+    exit 0
+fi
+
+# Find a terminal to write the sequence to.
+tty=""
+if { : >/dev/tty; } 2>/dev/null; then
+    tty=/dev/tty
+else
+    pid=$$
+    while [[ "$pid" -gt 1 ]]; do
+        t="$(ps -o tty= -p "$pid" | tr -d ' ')"
+        if [[ -n "$t" && "$t" != "?" && "$t" != "??" ]]; then tty="/dev/${t#/dev/}"; break; fi
+        pid="$(ps -o ppid= -p "$pid" | tr -d ' ')"
+    done
+fi
+if [[ -z "$tty" || ! -w "$tty" ]]; then
+    echo "clip: no terminal found to copy through" >&2
+    exit 1
+fi
+
+b64="$(printf '%s' "$text" | base64 | tr -d '\n')"
+if [[ -n "${TMUX:-}" ]]; then
+    # tmux swallows OSC 52 unless it is wrapped in a passthrough sequence.
+    # shellcheck disable=SC1003  # the trailing \\ is ST (ESC \), not a quote escape
+    printf '\033Ptmux;\033\033]52;c;%s\a\033\\' "$b64" >"$tty"
+else
+    printf '\033]52;c;%s\a' "$b64" >"$tty"
+fi
