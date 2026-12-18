@@ -13,3 +13,8 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
+# HS-Flensburg GitLab: HTTPS + personal access token (no SSH there).
+# First push asks once; the token is then kept in ~/.git-credentials.
+[credential "https://gitlab.hs-flensburg.de"]
+	helper = store
+	username = hargarter

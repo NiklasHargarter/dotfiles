@@ -50,20 +50,28 @@ Host hpc3
     User hargarter
     IdentityFile ~/.ssh/id_ed25519_hpc3
 
+# --- WidowX arm PC ---
+# deploy: server
+Host widowx-arm
+    HostName 192.168.1.92
+    HostKeyAlias widowx-arm
+    User robot
+    IdentityFile ~/.ssh/id_ed25519_widowx-arm
+
+# --- Create 3 base NUC ---
+# deploy: server
+Host create-base
+    HostName 192.168.1.90
+    HostKeyAlias create-base
+    User robot
+    IdentityFile ~/.ssh/id_ed25519_create-base
+
 # --- SDU GitLab ---
 # deploy: manual
 Host gitlab.sdu.dk
     HostName gitlab.sdu.dk
     User git
     IdentityFile ~/.ssh/id_ed25519_gitlab_sdu
-
-# --- HS-Flensburg GitLab ---
-# deploy: manual
-Host gitlab.hs-flensburg.de
-    HostName gitlab.hs-flensburg.de
-    Port 2222
-    User git
-    IdentityFile ~/.ssh/id_ed25519_gitlab_hs-fl
 
 # Keep keys in the agent after the first unlock; on macOS also remember the
 # passphrase in Keychain. Ghostty's ssh wrapper opens two connections per ssh

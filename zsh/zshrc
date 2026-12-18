@@ -71,5 +71,12 @@ if command -v zellij >/dev/null; then
   [[ -n $SSH_TTY && -z $ZELLIJ && -z $NO_ZELLIJ ]] && zellij attach --create main
 fi
 
+# Shells in many zellij panes write one history file; lock it properly so
+# concurrent writes can't corrupt it.
+setopt HIST_FCNTL_LOCK
+
+# ROS helpers; no-op on machines without ROS.
+source ~/dotfiles/zsh/robotics.zsh
+
 # Per-machine extras, not in the repo.
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local

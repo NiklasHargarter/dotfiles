@@ -228,6 +228,8 @@ it's `git pull && ./scripts/setup.sh && exec zsh`.
 | New SSH host | add a `Host` block + `# deploy:` marker to `ssh/config`, run `setup-ssh-keys.sh <host>` |
 | Node on a Linux box | not in the baseline (apt's is stale, Claude doesn't need it). Where you need it: `curl -fsSL https://deb.nodesource.com/setup_lts.x \| sudo -E bash - && sudo apt-get install -y nodejs` |
 | New step that needs a human | add it to the table in `CLAUDE.md` |
+| ROS / robotics helpers | `zsh/robotics.zsh` — active only where `/opt/ros` or `~/ros-lyrical` exists: pixi on PATH, `rosenv`, `base-rviz` |
+| Neovim on a Linux box | not in the baseline; install per machine when wanted. The config is already linked to `~/.config/nvim` |
 | Machine-specific bits | `~/.zshrc.local` — sourced if present, not in the repo |
 
 ## Teardown
