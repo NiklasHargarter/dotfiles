@@ -29,6 +29,13 @@ Host mimir
     User hargarter
     IdentityFile ~/.ssh/id_ed25519_mimir
 
+# --- Kia (GPU workstation, RTX 5090) ---
+# deploy: server
+Host kia
+    HostName 193.175.188.210
+    User niklas
+    IdentityFile ~/.ssh/id_ed25519_kia
+
 # --- Optiplex ---
 # deploy: server
 Host optiplex
