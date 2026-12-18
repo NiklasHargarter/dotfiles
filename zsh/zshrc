@@ -68,7 +68,7 @@ if command -v zellij >/dev/null; then
     else zellij attach --create "${1:-main}"; fi
   }
   # Interactive SSH login drops straight into "main". Bypass: NO_ZELLIJ=1 ssh host
-  [[ -n $SSH_TTY && -z $ZELLIJ && -z $NO_ZELLIJ ]] && zellij attach --create main
+  [[ -n $SSH_TTY && -t 0 && -t 1 && -z $ZELLIJ && -z $NO_ZELLIJ ]] && zellij attach --create main
 fi
 
 # Shells in many zellij panes write one history file; lock it properly so

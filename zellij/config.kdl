@@ -8,6 +8,12 @@
 //   what is bound right now   Ctrl+o then c   (reads the live config, never stale)
 //   the full default set      zellij setup --dump-config
 
+// Pinned to match Ghostty's TokyoNight. Without a theme, zellij derives its UI
+// colors from the terminal's reply to a color query at session start; when that
+// reply is lost (e.g. the session is started from zshrc during SSH login), the
+// session comes up with a light status bar for its whole life.
+theme "tokyo-night"
+
 keybinds {
     shared_except "locked" {
         // Direct session jumps. The session-manager (Ctrl+o w) is a picker: fine
