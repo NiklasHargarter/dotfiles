@@ -20,7 +20,8 @@ Agent-operated. The user should only be involved for what needs them personally.
 ### Human steps
 
 Your shell has no TTY, so these can't run from your Bash tool. Give the exact
-command for the user to run in a second terminal, wait, then verify.
+command for the user to run in a second terminal, also put it on their
+clipboard with `clip '<command>'`, wait, then verify.
 
 | Step | Skip if | User runs | Verify |
 |---|---|---|---|
