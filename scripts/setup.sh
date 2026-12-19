@@ -111,7 +111,6 @@ link zsh/zshenv                   ~/.zshenv
 link zsh/p10k.zsh                 ~/.p10k.zsh
 link git/gitconfig                ~/.gitconfig
 link ssh/config                   ~/.config/ssh/config
-link claude/settings.json         ~/.claude/settings.json
 link claude/statusline-command.sh ~/.claude/statusline-command.sh
 link claude/statusline-context.py ~/.claude/statusline-context.py
 link claude/statusline-wrapper.sh ~/.claude/statusline-wrapper.sh
@@ -120,6 +119,27 @@ link zellij/config.kdl            ~/.config/zellij/config.kdl
 link nvim                         ~/.config/nvim
 link bin/clip                     ~/.local/bin/clip
 # vpn/creds.template is a template, filled manually.
+
+# ~/.claude/settings.json belongs to Claude Code: it writes theme, auto-mode
+# rules and the like into it. It used to link into the repo, so every machine
+# showed those as local changes. Now it stays local; setup only makes sure the
+# statusline entry is in it.
+CLAUDE_SETTINGS=~/.claude/settings.json
+if [[ -L "$CLAUDE_SETTINGS" ]]; then
+    tmp=$(mktemp)
+    cat "$CLAUDE_SETTINGS" > "$tmp" 2>/dev/null || true
+    rm "$CLAUDE_SETTINGS" && mv "$tmp" "$CLAUDE_SETTINGS"
+    info "settings.json in ~/.claude is now a local file"
+fi
+[[ -s "$CLAUDE_SETTINGS" ]] || echo '{}' > "$CLAUDE_SETTINGS"
+if ! jq -e '.statusLine' "$CLAUDE_SETTINGS" >/dev/null; then
+    tmp=$(mktemp)
+    jq '.statusLine = {type: "command", command: "bash ~/.claude/statusline-wrapper.sh"}' \
+        "$CLAUDE_SETTINGS" > "$tmp" && mv "$tmp" "$CLAUDE_SETTINGS"
+    info "added statusline to ~/.claude/settings.json"
+else
+    skip "statusline already in ~/.claude/settings.json"
+fi
 
 # ── 3. Oh My Zsh + plugins ─────────────────────────────────────────────────────
 # Plain clones rather than OMZ's installer, which fights the ~/.zshrc symlink.

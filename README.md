@@ -52,7 +52,7 @@ sets the repo remote to fetch over HTTPS and push over SSH.
 
 ```
 zsh/zshrc          → ~/.zshrc
-claude/settings.json → ~/.claude/settings.json
+zsh/p10k.zsh       → ~/.p10k.zsh
 ghostty/config     → ~/.config/ghostty/config
 ```
 
@@ -172,8 +172,9 @@ newline is dropped, so a pasted command waits for Enter.
 
 ### Claude Code
 
-Only the statusline is tracked; everything else is Claude Code's defaults.
-`claude/settings.json` holds just the `statusLine` entry:
+Only the statusline is tracked. `~/.claude/settings.json` is a local file
+Claude Code owns (theme, auto-mode rules, …); `setup.sh` just adds the
+`statusLine` entry if it's missing:
 ```
 dotfiles | main | S:0 U:2 A:1 | ctx 24% · 48k/200k
 ```

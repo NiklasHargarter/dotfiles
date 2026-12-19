@@ -10,7 +10,8 @@ Agent-operated. The user should only be involved for what needs them personally.
    re-run; fix the repo too if the cause isn't specific to this machine.
 2. Verify, and fix what fails:
    - `zsh -ic 'echo ok'` prints no errors
-   - `ls -l ~/.zshrc ~/.zshenv ~/.gitconfig ~/.claude/settings.json ~/.config/nvim` all point into the repo
+   - `ls -l ~/.zshrc ~/.zshenv ~/.gitconfig ~/.config/nvim` all point into the repo,
+     and `~/.claude/settings.json` has a `statusLine` entry
    - every tool in the `brew install` / `apt-get install` lines of `setup.sh` runs
 3. Walk the human steps below, skipping any already done. One at a time.
 4. Finish with what's done and what's left. On macOS, a missing Ghostty is the
