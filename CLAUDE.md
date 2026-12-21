@@ -11,6 +11,7 @@ Agent-operated. The user should only be involved for what needs them personally.
 2. Verify, and fix what fails:
    - `zsh -ic 'echo ok'` prints no errors, and in it `whence -w ls cd` gives
      `command` and `builtin` (agent shells stay stock)
+   - `zsh -c 'echo $CLAUDE_CODE_SHELL'` prints `bash` (agents run bash)
    - `ls -l ~/.zshrc ~/.zshenv ~/.gitconfig ~/.config/nvim ~/.claude/CLAUDE.md` all point into the repo,
      and `~/.claude/settings.json` has a `statusLine` entry
    - every tool in the `pkgs` lists of `setup.sh` runs

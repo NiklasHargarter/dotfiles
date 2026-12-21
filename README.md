@@ -78,9 +78,9 @@ rm /tmp/vpn.p12
 
 ## Adding things
 
-- Shell tweak: `zsh/zshrc`. Machine-only bits: `~/.zshrc.local`. Agent shells
-  (Claude Code, or no TTY) skip Oh My Zsh, the prompt and the eza/zoxide
-  aliases, so `ls` and `cd` stay stock there.
+- Shell tweak: `zsh/zshrc`. Machine-only bits: `~/.zshrc.local`. Claude Code
+  runs agent commands in bash (`CLAUDE_CODE_SHELL` in `zsh/zshenv`); any other
+  zsh without a TTY skips Oh My Zsh, the prompt and the eza/zoxide aliases.
 - App config: add the file and a `link` line in `scripts/setup.sh`.
 - SSH host: `Host` block + `# deploy:` marker, then `setup-ssh-keys.sh <host>`.
 - ROS helpers: `zsh/robotics.zsh`, active only where ROS is installed.

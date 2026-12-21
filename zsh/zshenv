@@ -4,3 +4,7 @@ typeset -U path fpath
 path=(~/.local/bin /opt/homebrew/{bin,sbin}(N) $path)
 fpath=(/opt/homebrew/share/zsh/site-functions(N) $fpath)
 (( $+commands[nvim] )) && export EDITOR=nvim || export EDITOR=vim
+# Claude Code runs agent commands in bash: what their commands are written for
+# (zsh trips them on unmatched globs, word splitting, 1-based arrays). A name,
+# not a path, so macOS gets Homebrew's bash 5, not /bin/bash 3.2.
+export CLAUDE_CODE_SHELL=bash
