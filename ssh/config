@@ -43,6 +43,14 @@ Host optiplex
     User optiplex
     IdentityFile ~/.ssh/id_ed25519_optiplex
 
+# --- Jonsbo (home server) ---
+# deploy: server
+Host jonsbo
+    HostName 192.168.1.111
+    HostKeyAlias jonsbo
+    User niklas
+    IdentityFile ~/.ssh/id_ed25519_jonsbo
+
 # --- QIDI Plus 4 (printer) ---
 # deploy: server
 Host qidi
