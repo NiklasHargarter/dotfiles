@@ -1,6 +1,12 @@
 # Linked as ~/.zshrc. Stock Oh My Zsh + p10k; only personal bits live here.
 source ~/.zshenv   # macOS path_helper reorders PATH after .zshenv; put it back.
 
+# Agent shells get the same PATH, env, functions and tool names, minus the
+# interactive layer (Oh My Zsh, prompt, eza-as-ls, zoxide-as-cd), so commands
+# behave as stock tools do. Claude Code marks its shells with CLAUDECODE=1;
+# any other shell without a TTY has no one typing in it either.
+[[ -n $CLAUDECODE || ! -t 0 ]] && _agent_shell=1 || _agent_shell=0
+
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 HYPHEN_INSENSITIVE="true"
@@ -16,19 +22,19 @@ plugins=(
 	fzf-tab
 	zsh-syntax-highlighting
 )
-# fzf's key-binding script toggles the zle option, which errors without a TTY
-# (agent shells, `zsh -ic`). Bindings are useless there anyway.
-[[ -t 0 ]] || plugins=(${plugins:#fzf})
 
-source $ZSH/oh-my-zsh.sh
-source ~/.p10k.zsh
+if (( ! _agent_shell )); then
+  source $ZSH/oh-my-zsh.sh
+  source ~/.p10k.zsh
 
-# zoxide as `cd`: frecency jump, falls back to real cd. `cdi` = fzf pick.
-command -v zoxide >/dev/null && eval "$(zoxide init zsh --cmd cd)"
+  # zoxide as `cd`: frecency jump, falls back to real cd. `cdi` = fzf pick.
+  command -v zoxide >/dev/null && eval "$(zoxide init zsh --cmd cd)"
 
-alias ls='eza --group-directories-first'
-alias ll='eza -lah --group-directories-first --git'
-alias tree='eza --tree'
+  alias ls='eza --group-directories-first'
+  alias ll='eza -lah --group-directories-first --git'
+  alias tree='eza --tree'
+fi
+
 alias v='nvim'
 alias g='git'
 # Debian names bat/fd differently.

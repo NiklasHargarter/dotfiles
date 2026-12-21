@@ -129,6 +129,7 @@ link zsh/zshenv                   ~/.zshenv
 link zsh/p10k.zsh                 ~/.p10k.zsh
 link git/gitconfig                ~/.gitconfig
 link ssh/config                   ~/.config/ssh/config
+link claude/CLAUDE.md             ~/.claude/CLAUDE.md
 link claude/statusline-command.sh ~/.claude/statusline-command.sh
 link claude/statusline-context.py ~/.claude/statusline-context.py
 link claude/statusline-wrapper.sh ~/.claude/statusline-wrapper.sh
@@ -202,8 +203,8 @@ fi
 # Fetch over HTTPS, push over SSH: the repo is public and keys have a passphrase,
 # so agents can pull with no key and only a push needs the human.
 step "Setting dotfiles remote URLs"
-git -C "$DOTFILES" remote set-url origin https://github.com/niklashargarter/dotfiles.git
-git -C "$DOTFILES" remote set-url --push origin git@github.com:niklashargarter/dotfiles.git
+git -C "$DOTFILES" remote set-url origin https://github.com/NiklasHargarter/dotfiles.git
+git -C "$DOTFILES" remote set-url --push origin git@github.com:NiklasHargarter/dotfiles.git
 
 # ── 7. VPN daemon (macOS) ──────────────────────────────────────────────────────
 # Root runs a root-owned copy, not the repo file, so nothing user-writable runs

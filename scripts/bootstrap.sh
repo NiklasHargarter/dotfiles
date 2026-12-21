@@ -17,7 +17,7 @@ elif ! command -v git >/dev/null; then
     sudo apt-get install -y git
 fi
 
-[[ -d ~/dotfiles ]] || git clone https://github.com/niklashargarter/dotfiles.git ~/dotfiles
+[[ -d ~/dotfiles ]] || git clone https://github.com/NiklasHargarter/dotfiles.git ~/dotfiles
 
 # Before setup.sh, so a failed setup still ends with an agent to fix it.
 command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash

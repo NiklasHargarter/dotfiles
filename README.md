@@ -10,7 +10,7 @@ folder is one tool; `scripts/setup.sh` symlinks its files into place (see its
 | Terminal | Ghostty (macOS) | `ghostty/config` |
 | Multiplexer | Zellij | `zellij/config.kdl` |
 | Editor | Neovim, minimal: theme, treesitter, telescope, oil, which-key | `nvim/` |
-| AI | Claude Code statusline | `claude/` |
+| AI | Claude Code statusline, instructions for all machines (`claude/CLAUDE.md`) | `claude/` |
 | Git, SSH | | `git/gitconfig`, `ssh/config` |
 | VPN (macOS) | OpenConnect | `vpn/` |
 
@@ -78,7 +78,9 @@ rm /tmp/vpn.p12
 
 ## Adding things
 
-- Shell tweak: `zsh/zshrc`. Machine-only bits: `~/.zshrc.local`.
+- Shell tweak: `zsh/zshrc`. Machine-only bits: `~/.zshrc.local`. Agent shells
+  (Claude Code, or no TTY) skip Oh My Zsh, the prompt and the eza/zoxide
+  aliases, so `ls` and `cd` stay stock there.
 - App config: add the file and a `link` line in `scripts/setup.sh`.
 - SSH host: `Host` block + `# deploy:` marker, then `setup-ssh-keys.sh <host>`.
 - ROS helpers: `zsh/robotics.zsh`, active only where ROS is installed.
