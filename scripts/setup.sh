@@ -37,21 +37,39 @@ link() {
 }
 
 # ── 1. System packages ─────────────────────────────────────────────────────────
-step "Installing system packages"
+# Install only what's missing and never upgrade: re-running setup to pick up
+# config changes must not touch system packages. Upgrades are the user's call
+# (brew upgrade / apt upgrade). This also keeps sudo out of routine updates.
+step "Installing missing system packages"
 if [[ "$OS" == "Darwin" ]]; then
     if ! command -v brew >/dev/null; then
         echo "ERROR: Homebrew not found. Install it first: https://brew.sh" >&2
         exit 1
     fi
-    brew install bash shellcheck eza ripgrep curl git fzf fd neovim node zellij bat jq btop zoxide tree-sitter ncdu gh openconnect
+    pkgs=(bash shellcheck eza ripgrep curl git fzf fd neovim node zellij bat jq
+        btop zoxide tree-sitter ncdu gh openconnect)
+    have=$(brew list --formula -1)
+    missing=()
+    for p in "${pkgs[@]}"; do grep -qx "$p" <<<"$have" || missing+=("$p"); done
+    if (( ${#missing[@]} )); then
+        info "installing: ${missing[*]}"
+        HOMEBREW_NO_INSTALL_UPGRADE=1 HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 \
+            brew install "${missing[@]}"
+    else
+        skip "all present"
+    fi
 elif [[ "$OS" == "Linux" ]]; then
     # Headless boxes: shell + CLI basics only. nvim and openconnect are mac-only.
     pkgs=(zsh shellcheck eza ripgrep curl git fzf fd-find python3
         bat jq btop zoxide ncdu gh)
-    # Only touch sudo when something is missing, so updates run without a TTY.
-    if ! dpkg -s "${pkgs[@]}" >/dev/null 2>&1; then
+    missing=()
+    for p in "${pkgs[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
+    if (( ${#missing[@]} )); then
+        info "installing (sudo): ${missing[*]}"
         sudo apt-get update -qq
-        sudo apt-get install -y "${pkgs[@]}"
+        sudo apt-get install -y --no-upgrade "${missing[@]}"
+    else
+        skip "all present"
     fi
 
     if ! command -v zellij >/dev/null; then

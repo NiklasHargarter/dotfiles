@@ -32,6 +32,13 @@ alias g='git'
 command -v batcat >/dev/null && alias bat='batcat'
 command -v fdfind >/dev/null && alias fd='fdfind'
 
+# Upgrade system packages. Deliberately separate from setup.sh, which only
+# installs what's missing.
+sysup() {
+  if [[ $OSTYPE == darwin* ]]; then brew update && brew upgrade
+  else sudo apt update && sudo apt full-upgrade && sudo apt autoremove; fi
+}
+
 # Every active zsh binding, fuzzy-searchable. ^X = Ctrl+x, ^[x = Alt+x.
 keys() { bindkey | fzf --height 60% --reverse --prompt 'zsh keys> '; }
 
