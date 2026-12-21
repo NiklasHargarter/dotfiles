@@ -4,7 +4,8 @@
 -- updating the parsers. That split is why this file is tiny and calls Neovim's
 -- own API directly instead of a plugin module.
 --
--- Parsers compile locally on install → needs a C compiler (see README).
+-- Parsers compile locally on install → needs a C compiler (Linux: build-essential,
+-- macOS: xcode-select --install).
 -- Add a language: add it to `langs` and restart (`:TSInstall <lang>` for one-off).
 -- Want treesitter-based indentation? It's opt-in — see the commented line below.
 return {

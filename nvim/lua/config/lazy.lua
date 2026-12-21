@@ -4,7 +4,8 @@
 --
 -- On first launch it clones itself, then clones every plugin in lua/plugins/ at
 -- whatever each spec resolves to (a tag for version-pinned ones, branch head
--- otherwise). lazy-lock.json is gitignored on purpose — see nvim/README.md.
+-- otherwise). lazy-lock.json is gitignored: lazy rewrites it on every install and
+-- only :Lazy restore reads it, so tracking it just dirtied the tree.
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then

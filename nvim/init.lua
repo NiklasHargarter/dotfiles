@@ -1,9 +1,7 @@
 -- ~/.config/nvim/init.lua — entry point.
 --
--- This config is small and hand-written on purpose. Every plugin lives in its
--- own file under lua/plugins/ with a comment saying what it does and which
--- keymaps it owns. Nothing here is a framework — read it top to bottom and you
--- know your whole editor. See README.md for the full keymap cheatsheet.
+-- Minimal on purpose: enough to edit files comfortably, no IDE. One plugin per
+-- file in lua/plugins/. Press <space> and wait for which-key to list the keymaps.
 --
 -- Load order matters: options + keymaps set globals (leader key!) that plugins
 -- read at load time, so they must run before lazy.nvim bootstraps the plugins.

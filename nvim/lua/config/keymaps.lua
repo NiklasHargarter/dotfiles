@@ -1,5 +1,5 @@
 -- Global keymaps that don't belong to a specific plugin. Plugin-owned keymaps
--- live in that plugin's file (telescope.lua, gitsigns.lua, ...) so the binding
+-- live in that plugin's file (telescope.lua, oil.lua) so the binding
 -- sits next to the thing it drives. which-key shows all of them when you press
 -- <leader>, so you never have to memorise this file.
 

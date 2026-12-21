@@ -35,15 +35,6 @@ command -v fdfind >/dev/null && alias fd='fdfind'
 # Every active zsh binding, fuzzy-searchable. ^X = Ctrl+x, ^[x = Alt+x.
 keys() { bindkey | fzf --height 60% --reverse --prompt 'zsh keys> '; }
 
-# Reference docs. `focus` = this week's keybinding drill, `tools` = what the
-# installed CLI tools do. `-e` on either to edit.
-_read_doc() {
-  [[ $2 == -e ]] && { $EDITOR ~/dotfiles/$1; return; }
-  bat --style=plain ~/dotfiles/$1 2>/dev/null || cat ~/dotfiles/$1
-}
-focus() { _read_doc FOCUS.md "$1"; }
-tools() { _read_doc TOOLS.md "$1"; }
-
 # VPN via openconnect (speaks Cisco AnyConnect). ~/.vpn-creds: host, user, password, group.
 if [[ $OSTYPE == darwin* ]]; then
   # vpn/vpnd keeps the tunnel up while ~/.vpn-on exists, redialing on network change.

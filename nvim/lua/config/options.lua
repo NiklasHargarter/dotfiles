@@ -12,9 +12,9 @@ opt.relativenumber = true   -- relative numbers elsewhere → fast j/k motions (
 opt.cursorline = true       -- highlight the current line
 opt.scrolloff = 8           -- keep 8 lines of context above/below cursor
 opt.wrap = false            -- don't soft-wrap long lines
-opt.signcolumn = "yes"      -- always show the sign gutter (git/diagnostics) — no jitter
+opt.signcolumn = "yes"      -- always show the sign gutter — no jitter
 
--- Indentation: 2 spaces, no tabs. clang-format/ruff override per-language anyway.
+-- Indentation: 2 spaces, no tabs.
 opt.expandtab = true
 opt.shiftwidth = 2
 opt.tabstop = 2
@@ -41,7 +41,7 @@ opt.undofile = true
 -- UX
 opt.mouse = "a"             -- mouse works (scroll, resize splits) — off = ""
 opt.termguicolors = true    -- 24-bit colour (required by tokyonight)
-opt.updatetime = 250        -- faster CursorHold (gitsigns, diagnostics)
+opt.updatetime = 250        -- faster CursorHold
 opt.timeoutlen = 400        -- how long which-key waits before popping up
 opt.confirm = true          -- prompt to save instead of failing :q on a dirty buffer
 
