@@ -16,6 +16,9 @@ plugins=(
 	fzf-tab
 	zsh-syntax-highlighting
 )
+# fzf's key-binding script toggles the zle option, which errors without a TTY
+# (agent shells, `zsh -ic`). Bindings are useless there anyway.
+[[ -t 0 ]] || plugins=(${plugins:#fzf})
 
 source $ZSH/oh-my-zsh.sh
 source ~/.p10k.zsh
