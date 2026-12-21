@@ -32,7 +32,7 @@ To update, tell Claude "update this machine" in `~/dotfiles`, or by hand:
 ```
 ll / tree   eza listing with git status / tree
 v / g       nvim / git (Oh My Zsh git aliases: gst gd gco gl gp …)
-cd / cdi    zoxide jump by name / fzf picker
+z / zi      zoxide jump by name / fzf picker (cd stays plain cd)
 keys        every zsh binding, fuzzy-searchable
 sysup       upgrade system packages (apt or brew); setup.sh never does
 clip        copy args or stdin to your local clipboard, also over SSH and zellij
