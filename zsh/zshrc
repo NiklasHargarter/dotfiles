@@ -16,7 +16,6 @@ zstyle ':omz:update' mode disabled   # setup.sh updates it
 plugins=(
 	git
 	fzf
-	eza
 	zsh-autosuggestions
 	zsh-completions
 	fzf-tab
@@ -31,9 +30,9 @@ if (( ! _agent_shell )); then
   # stays the builtin.
   command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
-  alias ls='eza --group-directories-first'
+  # eza under new names only; ls stays ls.
   alias ll='eza -lah --group-directories-first --git'
-  alias tree='eza --tree'
+  alias lt='eza --tree --group-directories-first'
 fi
 
 alias v='nvim'

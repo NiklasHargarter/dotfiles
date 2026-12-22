@@ -30,7 +30,7 @@ To update, tell Claude "update this machine" in `~/dotfiles`, or by hand:
 ## Daily use
 
 ```
-ll / tree   eza listing with git status / tree
+ll / lt     eza listing with git status / tree (ls stays ls)
 v / g       nvim / git (Oh My Zsh git aliases: gst gd gco gl gp …)
 z / zi      zoxide jump by name / fzf picker (cd stays plain cd)
 keys        every zsh binding, fuzzy-searchable
