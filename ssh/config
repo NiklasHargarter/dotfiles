@@ -32,7 +32,7 @@ Host mimir
 # --- Kia (GPU workstation, RTX 5090) ---
 # deploy: server
 Host kia
-    HostName 193.175.188.210
+    HostName 193.175.188.211
     User niklas
     IdentityFile ~/.ssh/id_ed25519_kia
 
