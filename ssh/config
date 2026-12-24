@@ -89,8 +89,7 @@ Host gitlab.sdu.dk
     IdentityFile ~/.ssh/id_ed25519_gitlab_sdu
 
 # Keep keys in the agent after the first unlock; on macOS also remember the
-# passphrase in Keychain. Ghostty's ssh wrapper opens two connections per ssh
-# (terminfo install, then the session), so without this each one prompts.
+# passphrase in Keychain.
 Host *
     AddKeysToAgent yes
     IgnoreUnknown UseKeychain

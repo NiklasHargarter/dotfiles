@@ -50,8 +50,8 @@ session running; `Ctrl+o w` switches sessions.
 editable buffer, `<space>ff` / `<space>fg` find files / grep. Not installed on
 Linux by default; the config is linked anyway.
 
-**Ghostty over SSH** works without per-host setup: `ssh-terminfo` /
-`ssh-env` shell integration handles the unknown `TERM`.
+**Ghostty over SSH** works without per-host setup: `ssh-env` shell integration
+sends `TERM=xterm-256color`, so nothing is installed on the remote.
 
 ## SSH keys
 
