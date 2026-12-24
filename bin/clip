@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # clip — copy text to the clipboard of the terminal you are looking at, even
 # over SSH and inside zellij, via OSC 52 (the same escape sequence zellij and
-# nvim use). Locally on macOS it just calls pbcopy.
+# nvim use). Locally it uses the desktop's own tool: pbcopy on macOS, wl-copy on
+# Wayland, since not every terminal takes OSC 52 (Ptyxis silently ignores it).
 #
 #   clip 'some command'      copy the arguments
 #   echo foo | clip          copy stdin
@@ -20,6 +21,12 @@ text="${text%$'\n'}"
 if [[ "$(uname -s)" == Darwin && -z "${SSH_CONNECTION:-}" ]]; then
     printf '%s' "$text" | pbcopy
     exit 0
+fi
+
+# wl-copy stays in the background to serve pastes; detach its output so callers
+# reading ours don't wait for it.
+if [[ -n "${WAYLAND_DISPLAY:-}" && -z "${SSH_CONNECTION:-}" ]] && command -v wl-copy >/dev/null; then
+    if printf '%s' "$text" | wl-copy >/dev/null 2>&1; then exit 0; fi
 fi
 
 # Find a terminal to write the sequence to.

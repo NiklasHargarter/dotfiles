@@ -62,6 +62,10 @@ elif [[ "$OS" == "Linux" ]]; then
     # Headless boxes: shell + CLI basics only. nvim and openconnect are mac-only.
     pkgs=(zsh shellcheck eza ripgrep curl git fzf fd-find python3
         bat jq btop zoxide ncdu gh)
+    # Desktops only: bin/clip needs it for terminals without OSC 52.
+    if compgen -G '/usr/share/wayland-sessions/*.desktop' >/dev/null; then
+        pkgs+=(wl-clipboard)
+    fi
     missing=()
     for p in "${pkgs[@]}"; do dpkg -s "$p" >/dev/null 2>&1 || missing+=("$p"); done
     if (( ${#missing[@]} )); then
